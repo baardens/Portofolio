@@ -964,7 +964,7 @@
   </div>
 
   <script>
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = false; /* animasi selalu aktif, abaikan Reduce Motion */
 
     function switchManifesto(tab) {
       document.querySelectorAll('.manifesto-panel').forEach(p => p.classList.add('hidden'));
@@ -1313,7 +1313,7 @@
   <!-- Interactive animation layer (progressive enhancement; respects reduced motion & touch) -->
   <script>
     (function () {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduce = false; /* animasi selalu aktif, abaikan Reduce Motion */
       const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
       // Scroll progress bar (CSS only, works without GSAP)
