@@ -19,14 +19,14 @@
       theme: {
         extend: {
           colors: {
-            cream: '#FAF6F0',
-            creamDark: '#F2ECE1',
-            navy: '#0A162E',
-            navyLight: '#132447',
-            gold: '#C5A059',
-            goldLight: '#DFC388',
-            ink: '#1E2532',
-            muted: '#5D6675',
+            cream: '#F5F5F5',
+            creamDark: '#EBEBEB',
+            navy: '#000000',
+            navyLight: '#1A1A1A',
+            gold: '#D4AF37',
+            goldLight: '#E6C65C',
+            ink: '#1A1A1A',
+            muted: '#4D4D4D',
           },
           fontFamily: {
             serif: ['"DM Serif Display"', 'Georgia', 'serif'],
@@ -38,8 +38,8 @@
   </script>
   <style>
     body {
-      background-color: #FAF6F0;
-      color: #1E2532;
+      background-color: #F5F5F5;
+      color: #1A1A1A;
       font-family: 'DM Sans', system-ui, sans-serif;
       overflow-x: hidden;
       letter-spacing: 0;
@@ -55,7 +55,7 @@
       display: block;
       width: 44px;
       height: 1.5px;
-      background: linear-gradient(90deg, transparent, #C5A059);
+      background: linear-gradient(90deg, transparent, #D4AF37);
     }
     .gold-rule-right {
       display: inline-flex;
@@ -66,11 +66,11 @@
       display: block;
       width: 90px;
       height: 1.5px;
-      background: #C5A059;
+      background: #D4AF37;
     }
     .gold-rule-right::after {
       content: '✦';
-      color: #C5A059;
+      color: #D4AF37;
       font-size: 13px;
       margin-left: -2px;
       line-height: 1;
@@ -78,33 +78,33 @@
     .watermark-text {
       font-family: 'DM Serif Display', Georgia, serif;
       font-weight: 700;
-      color: rgba(197, 160, 89, 0.11);
+      color: rgba(212, 175, 55, 0.11);
       user-select: none;
       pointer-events: none;
       line-height: 0.85;
     }
     .arch-frame {
       border-radius: 240px 240px 24px 24px;
-      border: 1.5px solid rgba(197, 160, 89, 0.65);
-      background: linear-gradient(180deg, #F3ECE0 0%, #EAE0D0 100%);
-      box-shadow: 0 24px 60px rgba(10, 22, 46, 0.08);
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      background: linear-gradient(180deg, #F0F0F0 0%, #E2E2E2 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
     }
     .skill-card-navy {
-      background: radial-gradient(circle at 20% 20%, #152952 0%, #0A162E 100%);
-      border: 1px solid rgba(197, 160, 89, 0.45);
-      color: #FAF6F0;
-      box-shadow: 0 18px 36px rgba(10, 22, 46, 0.14);
+      background: radial-gradient(circle at 20% 20%, #1A1A1A 0%, #000000 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #F5F5F5;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.14);
     }
     .skill-card-cream {
-      background: linear-gradient(180deg, #FCF9F4 0%, #F4EDE2 100%);
-      border: 1px solid rgba(197, 160, 89, 0.55);
-      color: #0A162E;
-      box-shadow: 0 18px 36px rgba(10, 22, 46, 0.06);
+      background: linear-gradient(180deg, #FAFAFA 0%, #EEEEEE 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: #000000;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.06);
     }
     .gold-pill-divider {
       width: 44px;
       height: 2px;
-      background: radial-gradient(ellipse at center, #C5A059 40%, transparent 100%);
+      background: radial-gradient(ellipse at center, #D4AF37 40%, transparent 100%);
       margin: 14px auto;
     }
     .corner-arc-tl {
@@ -114,7 +114,7 @@
       width: 280px;
       height: 280px;
       border-radius: 50%;
-      border: 1.5px solid rgba(197, 160, 89, 0.45);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
       pointer-events: none;
       z-index: 40;
     }
@@ -125,24 +125,24 @@
       width: 320px;
       height: 320px;
       border-radius: 50%;
-      border: 1.5px solid rgba(197, 160, 89, 0.45);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
       pointer-events: none;
       z-index: 40;
     }
 
     /* ===== Floating pill navbar ===== */
     .nav-pill {
-      background: rgba(250, 246, 240, 0.78);
+      background: rgba(245, 245, 245, 0.78);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
       backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid rgba(197, 160, 89, 0.45);
-      box-shadow: 0 10px 34px rgba(10, 22, 46, 0.10);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.10);
       transition: background .3s ease, box-shadow .3s ease, border-color .3s ease;
     }
     .nav-pill.is-scrolled {
-      background: rgba(250, 246, 240, 0.92);
-      box-shadow: 0 14px 40px rgba(10, 22, 46, 0.16);
-      border-color: rgba(197, 160, 89, 0.7);
+      background: rgba(245, 245, 245, 0.92);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+      border-color: rgba(212, 175, 55, 0.7);
     }
     .nav-link {
       position: relative;
@@ -150,25 +150,25 @@
       border-radius: 9999px;
       transition: color .25s ease, background .25s ease;
     }
-    .nav-link:hover { color: #C5A059; }
-    .nav-link.is-active { background: #0A162E; color: #FAF6F0; }
-    .nav-link.is-active:hover { color: #DFC388; }
+    .nav-link:hover { color: #D4AF37; }
+    .nav-link.is-active { background: #000000; color: #F5F5F5; }
+    .nav-link.is-active:hover { color: #E6C65C; }
     .logo-photo {
-      background: linear-gradient(180deg, #F3ECE0 0%, #EAE0D0 100%);
-      border: 1.5px solid rgba(197, 160, 89, 0.85);
-      box-shadow: 0 0 0 3px rgba(250, 246, 240, 0.9);
+      background: linear-gradient(180deg, #F0F0F0 0%, #E2E2E2 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.85);
+      box-shadow: 0 0 0 3px rgba(245, 245, 245, 0.9);
     }
     .nav-pill a:focus-visible, .nav-pill button:focus-visible {
-      outline: 2px solid #C5A059; outline-offset: 3px;
+      outline: 2px solid #D4AF37; outline-offset: 3px;
     }
     .mobile-menu {
-      background: rgba(250, 246, 240, 0.96);
+      background: rgba(245, 245, 245, 0.96);
       -webkit-backdrop-filter: blur(16px);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(197, 160, 89, 0.45);
-      box-shadow: 0 18px 40px rgba(10, 22, 46, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
     }
-    .burger-line { display:block; width:18px; height:1.5px; background:#0A162E; border-radius:2px; }
+    .burger-line { display:block; width:18px; height:1.5px; background:#000000; border-radius:2px; }
     html { scroll-padding-top: 150px; }
     @media (min-width: 1024px) { html { scroll-padding-top: 110px; } }
     .will-animate { will-change: transform, opacity; }
@@ -187,99 +187,118 @@
     }
     .skill-card-navy {
       background:
-        radial-gradient(circle at 20% 20%, #152952 0%, #0A162E 100%) padding-box,
-        linear-gradient(135deg, #EBD49C 0%, #C5A059 45%, #8E6F2E 100%) border-box;
-      box-shadow: 0 18px 36px rgba(10, 22, 46, 0.18), inset 0 0 0 1px rgba(223, 195, 136, 0.22);
+        radial-gradient(circle at 20% 20%, #1A1A1A 0%, #000000 100%) padding-box,
+        linear-gradient(135deg, #F0D77A 0%, #D4AF37 45%, #9A7B1C 100%) border-box;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18), inset 0 0 0 1px rgba(230, 198, 92, 0.22);
     }
     .skill-card-cream {
       background:
-        linear-gradient(180deg, #FCF9F4 0%, #F4EDE2 100%) padding-box,
-        linear-gradient(135deg, #D9BB78 0%, #B58E3E 50%, #8E6F2E 100%) border-box;
-      box-shadow: 0 18px 36px rgba(10, 22, 46, 0.10), inset 0 0 0 1px rgba(197, 160, 89, 0.25);
+        linear-gradient(180deg, #FAFAFA 0%, #EEEEEE 100%) padding-box,
+        linear-gradient(135deg, #E6C65C 0%, #B8941F 50%, #9A7B1C 100%) border-box;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.10), inset 0 0 0 1px rgba(212, 175, 55, 0.25);
     }
 
     /* ===== Controls (language + theme) ===== */
-    .lang-opt { padding: 7px 11px; border-radius: 9999px; color: rgba(10,22,46,.6); transition: background .25s, color .25s; line-height: 1; }
-    .lang-opt.is-on { background: #0A162E; color: #FAF6F0; }
+    .lang-opt { padding: 7px 11px; border-radius: 9999px; color: rgba(0, 0, 0, .6); transition: background .25s, color .25s; line-height: 1; }
+    .lang-opt.is-on { background: #000000; color: #F5F5F5; }
     .icon-sun { display: none; }
     html.dark .icon-sun { display: block; }
     html.dark .icon-moon { display: none; }
     .social-link { transition: background .25s, color .25s, border-color .25s, transform .25s; }
-    .social-link:hover { background: #C5A059; color: #0A162E; border-color: #C5A059; }
+    .social-link:hover { background: #D4AF37; color: #000000; border-color: #D4AF37; }
     .theme-anim, .theme-anim * { transition: background-color .45s ease, color .45s ease, border-color .45s ease !important; }
 
     /* ===== Dark mode ===== */
-    html.dark { color-scheme: dark; background: #060B16; }
-    html.dark body { background-color: #060B16; color: #E6E0D3; }
-    html.dark .bg-cream { background-color: #0F1A32; }
-    html.dark .bg-creamDark { background-color: #16254A; }
-    html.dark .bg-creamDark\/60 { background-color: #0A1224; }
-    html.dark .ui-card-head { background: linear-gradient(135deg, #16254A, #0E182E); }
-    html.dark [class*="text-navy"]:not([class*="bg-gold"]):not(.nav-link) { color: #EDE6D8; }
+    html.dark { color-scheme: dark; background: #000000; }
+    html.dark body { background-color: #000000; color: #E8E8E8; }
+    html.dark .bg-cream { background-color: #141414; }
+    html.dark .bg-creamDark { background-color: #1A1A1A; }
+    html.dark .bg-creamDark\/60 { background-color: #0A0A0A; }
+    html.dark .ui-card-head { background: linear-gradient(135deg, #1A1A1A, #0D0D0D); }
+    html.dark [class*="text-navy"]:not([class*="bg-gold"]):not(.nav-link) { color: #F5F5F5; }
     html.dark [class*="text-navy"][class*="hover:text-gold"]:hover,
-    html.dark .group:hover [class*="group-hover:text-gold"] { color: #C5A059; }
-    html.dark [class*="text-ink"] { color: #E6E0D3; }
-    html.dark .text-muted { color: #A7B0C0; }
-    html.dark [class*="border-navy"] { border-color: rgba(250,246,240,.22); }
-    html.dark [class*="hover:border-gold"]:hover { border-color: #C5A059; }
-    html.dark .skill-card-navy { background: radial-gradient(circle at 20% 20%, #1D3566 0%, #0D1B38 100%) padding-box, linear-gradient(135deg, #F0DBA6 0%, #C5A059 45%, #9A7A35 100%) border-box; box-shadow: 0 18px 36px rgba(0,0,0,.4), inset 0 0 0 1px rgba(223,195,136,.25); }
-    html.dark .skill-card-cream { background: linear-gradient(180deg, #16264A 0%, #0F1A34 100%) padding-box, linear-gradient(135deg, #F0DBA6 0%, #C5A059 45%, #9A7A35 100%) border-box; color: #EDE6D8; box-shadow: 0 18px 36px rgba(0,0,0,.4), inset 0 0 0 1px rgba(223,195,136,.22); }
-    html.dark .nav-pill { background: rgba(8,14,28,.72); box-shadow: 0 10px 34px rgba(0,0,0,.45); }
-    html.dark .nav-pill.is-scrolled { background: rgba(8,14,28,.92); }
-    html.dark .nav-link.is-active { background: #C5A059; color: #0A162E; }
-    html.dark .nav-link.is-active:hover { color: #0A162E; }
-    html.dark .mobile-menu { background: rgba(8,14,28,.96); }
-    html.dark .m-link:hover { background: rgba(250,246,240,.08); }
-    html.dark .burger-line { background: #EDE6D8; }
-    html.dark .logo-photo { box-shadow: 0 0 0 3px rgba(8,14,28,.9); }
-    html.dark .lang-opt { color: rgba(237,230,216,.65); }
-    html.dark .lang-opt.is-on { background: #C5A059; color: #0A162E; }
-    html.dark #nav-pill a[href="#contact"] { background: #C5A059; color: #0A162E; border-color: #C5A059; }
-    html.dark #nav-pill a[href="#contact"]:hover { background: #DFC388; }
-    html.dark #project-modal button.absolute { background: rgba(250,246,240,.1); }
-    html.dark .project-card { box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-    html.dark ::selection { background: #C5A059; color: #0A162E; }
+    html.dark .group:hover [class*="group-hover:text-gold"] { color: #D4AF37; }
+    html.dark [class*="text-ink"] { color: #E8E8E8; }
+    html.dark .text-muted { color: #A6A6A6; }
+    html.dark [class*="border-navy"] { border-color: rgba(245, 245, 245, .22); }
+    html.dark [class*="hover:border-gold"]:hover { border-color: #D4AF37; }
+    html.dark .skill-card-navy { background: radial-gradient(circle at 20% 20%, #262626 0%, #0D0D0D 100%) padding-box, linear-gradient(135deg, #F0D77A 0%, #D4AF37 45%, #B8941F 100%) border-box; box-shadow: 0 18px 36px rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(230, 198, 92, .25); }
+    html.dark .skill-card-cream { background: linear-gradient(180deg, #1F1F1F 0%, #141414 100%) padding-box, linear-gradient(135deg, #F0D77A 0%, #D4AF37 45%, #B8941F 100%) border-box; color: #F5F5F5; box-shadow: 0 18px 36px rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(230, 198, 92, .22); }
+    html.dark .nav-pill { background: rgba(0, 0, 0, .72); box-shadow: 0 10px 34px rgba(0, 0, 0, .45); }
+    html.dark .nav-pill.is-scrolled { background: rgba(0, 0, 0, .92); }
+    html.dark .nav-link.is-active { background: #D4AF37; color: #000000; }
+    html.dark .nav-link.is-active:hover { color: #000000; }
+    html.dark .mobile-menu { background: rgba(0, 0, 0, .96); }
+    html.dark .m-link:hover { background: rgba(245, 245, 245, .08); }
+    html.dark .burger-line { background: #F5F5F5; }
+    html.dark .logo-photo { box-shadow: 0 0 0 3px rgba(0, 0, 0, .9); }
+    html.dark .lang-opt { color: rgba(245, 245, 245, .65); }
+    html.dark .lang-opt.is-on { background: #D4AF37; color: #000000; }
+    html.dark #nav-pill a[href="#contact"] { background: #D4AF37; color: #000000; border-color: #D4AF37; }
+    html.dark #nav-pill a[href="#contact"]:hover { background: #E6C65C; }
+    html.dark #project-modal button.absolute { background: rgba(245, 245, 245, .1); }
+    html.dark .project-card { box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+    html.dark ::selection { background: #D4AF37; color: #000000; }
 
     /* ===== Clear borders (light + dark) ===== */
     .skill-card-navy, .skill-card-cream { border-width: 2.5px; }
     .skill-card-navy {
-      background: radial-gradient(circle at 20% 20%, #152952 0%, #0A162E 100%) padding-box,
-                  linear-gradient(135deg, #E3C47E 0%, #B58E3E 50%, #7A5C1F 100%) border-box;
-      box-shadow: 0 0 0 1px rgba(122,92,31,.45), 0 18px 36px rgba(10,22,46,.18);
+      background: radial-gradient(circle at 20% 20%, #1A1A1A 0%, #000000 100%) padding-box,
+                  linear-gradient(135deg, #EBCB68 0%, #B8941F 50%, #7A5F12 100%) border-box;
+      box-shadow: 0 0 0 1px rgba(122, 95, 18, .45), 0 18px 36px rgba(0, 0, 0, .18);
     }
     .skill-card-cream {
-      background: linear-gradient(180deg, #FFFDF9 0%, #F4EDE2 100%) padding-box,
-                  linear-gradient(135deg, #B58E3E 0%, #8E6F2E 50%, #6B4F17 100%) border-box;
-      box-shadow: 0 0 0 1px rgba(107,79,23,.35), 0 18px 36px rgba(10,22,46,.10);
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEEEEE 100%) padding-box,
+                  linear-gradient(135deg, #B8941F 0%, #9A7B1C 50%, #7A5F12 100%) border-box;
+      box-shadow: 0 0 0 1px rgba(122, 95, 18, .35), 0 18px 36px rgba(0, 0, 0, .10);
     }
     html.dark .skill-card-navy {
-      background: radial-gradient(circle at 20% 20%, #1D3566 0%, #0D1B38 100%) padding-box,
-                  linear-gradient(135deg, #F6E3B0 0%, #D4AF63 50%, #B58E3E 100%) border-box;
-      box-shadow: 0 0 0 1px rgba(246,227,176,.25), 0 0 22px rgba(197,160,89,.18), 0 18px 36px rgba(0,0,0,.4);
+      background: radial-gradient(circle at 20% 20%, #262626 0%, #0D0D0D 100%) padding-box,
+                  linear-gradient(135deg, #F3DE92 0%, #D4AF37 50%, #B8941F 100%) border-box;
+      box-shadow: 0 0 0 1px rgba(243, 222, 146, .25), 0 0 22px rgba(212, 175, 55, .18), 0 18px 36px rgba(0, 0, 0, .4);
     }
     html.dark .skill-card-cream {
-      background: linear-gradient(180deg, #16264A 0%, #0F1A34 100%) padding-box,
-                  linear-gradient(135deg, #F6E3B0 0%, #D4AF63 50%, #B58E3E 100%) border-box;
-      box-shadow: 0 0 0 1px rgba(246,227,176,.25), 0 0 22px rgba(197,160,89,.18), 0 18px 36px rgba(0,0,0,.4);
+      background: linear-gradient(180deg, #1F1F1F 0%, #141414 100%) padding-box,
+                  linear-gradient(135deg, #F3DE92 0%, #D4AF37 50%, #B8941F 100%) border-box;
+      box-shadow: 0 0 0 1px rgba(243, 222, 146, .25), 0 0 22px rgba(212, 175, 55, .18), 0 18px 36px rgba(0, 0, 0, .4);
     }
-    .project-card { border-width: 2px; border-color: rgba(142,111,46,.7); }
-    html.dark .project-card { border-color: rgba(223,195,136,.65); }
-    .web-card { transition: box-shadow .3s ease; background: #FFFDF9; border: 3px solid; box-shadow: 0 10px 26px rgba(10,22,46,.12); }
+    .project-card { border-width: 2px; border-color: rgba(154, 123, 28, .7); }
+    html.dark .project-card { border-color: rgba(230, 198, 92, .65); }
+    .web-card { transition: box-shadow .3s ease; background: #FFFFFF; border: 3px solid; box-shadow: 0 10px 26px rgba(0, 0, 0, .12); }
     .web-card .web-thumb { background: #FDF3DD; }
-    .web-card:hover { box-shadow: 0 16px 36px rgba(10,22,46,.2); }
+    .web-card:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, .2); }
     /* Bumbu Minang: maroon + gold */
-    .web-bumbu { border-color: #9B111E; outline: 1.5px solid #D4AF63; outline-offset: -7px; }
+    .web-bumbu { border-color: #5C3317; outline: 1.5px solid #B58E5A; outline-offset: -7px; }
     .web-bumbu .web-tag { color: #9B111E; }
     /* Horekajogja: chocolate brown */
     .web-horeka { border-color: #5C3317; outline: 1.5px solid #B58E5A; outline-offset: -7px; }
     .web-horeka .web-tag { color: #5C3317; }
-    html.dark .web-card { background: #121E3A; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
-    html.dark .web-bumbu { border-color: #D6303F; outline-color: #E6C479; }
+    html.dark .web-card { background: #141414; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+    html.dark .web-bumbu { border-color: #B97B45; outline-color: #E0B98A; }
     html.dark .web-bumbu .web-tag { color: #F07A85; }
     html.dark .web-horeka { border-color: #B97B45; outline-color: #E0B98A; }
     html.dark .web-horeka .web-tag { color: #E0A870; }
-    html.dark .web-card h3 { color: #EDE6D8; }
+    html.dark .web-card h3 { color: #F5F5F5; }
 
+    /* Logo Bumbu Minang: full-bleed memenuhi kartu */
+    .web-card .web-thumb-full { background: transparent; }
+    /* Kartu Graphic Design (Drive) */
+    .gfx-card {
+      background: radial-gradient(circle at 15% 10%, #262626 0%, #000000 70%);
+      border: 2.5px solid #D4AF37;
+      box-shadow: 0 0 0 1px rgba(230, 198, 92, .25), 0 18px 40px rgba(0, 0, 0, .22);
+      min-height: 280px;
+      transition: box-shadow .3s ease;
+    }
+    .gfx-card:hover { box-shadow: 0 0 0 1px rgba(230, 198, 92, .45), 0 0 26px rgba(212, 175, 55, .28), 0 24px 48px rgba(0, 0, 0, .3); }
+    html.dark .gfx-card { border-color: #E6C65C; }
+    /* Palet: teks emas pada latar terang memakai emas lebih pekat agar terbaca */
+    html:not(.dark) .text-gold:not(.gfx-card *):not(.skill-card-navy *):not(#contact *):not(.nav-link),
+    html:not(.dark) .gold-rule { color: #8A6D1F; }
+    html:not(.dark) .gold-rule::before { background: linear-gradient(90deg, transparent, #B8941F); }
+    html:not(.dark) .nav-link:hover { color: #8A6D1F; }
+    .text-muted { color: #4D4D4D; }
+    html.dark .text-muted { color: #A6A6A6; }
     /* DM Serif Display has a single (regular) weight: avoid faux-bold */
     h1, h2, h3, .font-serif, .watermark-text { font-weight: 400 !important; }
     h1 { letter-spacing: -0.015em; }
@@ -387,15 +406,15 @@
         <div class="pt-8 grid grid-cols-3 gap-6 border-t border-gold/25 max-w-lg">
           <div>
             <p class="font-serif text-2xl font-bold text-navy">01.</p>
-            <p class="text-xs uppercase tracking-wider text-muted mt-1">Visual Identity</p>
+            <p class="text-xs uppercase tracking-wider text-muted mt-1">Logo Design</p>
           </div>
           <div>
             <p class="font-serif text-2xl font-bold text-navy">02.</p>
-            <p class="text-xs uppercase tracking-wider text-muted mt-1">UI / UX Design</p>
+            <p class="text-xs uppercase tracking-wider text-muted mt-1">Content Design</p>
           </div>
           <div>
             <p class="font-serif text-2xl font-bold text-navy">03.</p>
-            <p class="text-xs uppercase tracking-wider text-muted mt-1">Front-End Craft</p>
+            <p class="text-xs uppercase tracking-wider text-muted mt-1">Illustration</p>
           </div>
         </div>
       </div>
@@ -446,11 +465,12 @@
               <h3 class="text-xl font-bold text-cream mt-1">Part Artist</h3>
               <p class="text-xs text-cream/75 mt-1.5 mb-4">Turning ideas into visually stunning designs.</p>
               <ul class="space-y-2 text-sm text-cream/90">
+<li class="flex items-center gap-2"><span class="text-gold text-xs">✦</span> <strong class="text-gold font-semibold">Graphic Design</strong></li>
+                <li class="flex items-center gap-2"><span class="text-gold text-xs">✦</span> Logo Design</li>
+                <li class="flex items-center gap-2"><span class="text-gold text-xs">✦</span> Content Design</li>
+                <li class="flex items-center gap-2"><span class="text-gold text-xs">✦</span> Illustration</li>
                 <li class="flex items-center gap-2"><span class="text-gold text-xs">✦</span> UI Design</li>
                 <li class="flex items-center gap-2"><span class="text-gold text-xs">✦</span> UX Design</li>
-                <li class="flex items-center gap-2"><span class="text-gold text-xs">✦</span> Design Systems</li>
-                <li class="flex items-center gap-2"><span class="text-gold text-xs">✦</span> Interaction Design</li>
-                <li class="flex items-center gap-2"><span class="text-gold text-xs">✦</span> Making It Pop</li>
               </ul>
             </div>
 
@@ -511,7 +531,7 @@
             </li>
             <li class="flex items-start gap-3">
               <span class="text-gold mt-0.5">✦</span>
-              <span class="font-medium text-navy">Coffee keeps my creativity flowing. ☕</span>
+              <span class="font-medium text-navy">If ideas could be turned into money, I'd probably have retired by now.</span>
             </li>
           </ul>
         </div>
@@ -780,8 +800,51 @@
         </div>
       </div>
 
+      <!-- Graphic design works (Google Drive): fokus utama portofolio -->
+      <div id="graphic-block" class="mt-10">
+        <div class="gold-rule text-xs uppercase tracking-[0.26em] font-semibold text-gold mb-4">Graphic Design Works</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <a href="https://drive.google.com/drive/folders/1sB3XRtkY_yVw0n_dqlrhPB3xKGH5Xgp5?usp=share_link" target="_blank" rel="noopener" data-category="graphic" aria-label="Buka folder Google Drive Desain Logo"
+           class="project-card gfx-card group rounded-2xl overflow-hidden flex flex-col p-6 sm:p-7 text-cream">
+          <div class="flex items-start justify-between">
+            <span data-i18n-skip class="font-serif text-5xl leading-none text-gold/90">01</span>
+            <span class="w-12 h-12 rounded-full border border-gold/60 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-navy transition">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            </span>
+          </div>
+          <h3 data-i18n-skip class="mt-8 text-2xl sm:text-3xl text-cream">Desain Logo</h3>
+          <p data-i18n-skip class="mt-2 text-sm text-cream/75 leading-relaxed flex-1">Identitas visual & logo brand yang dirancang dengan konsep matang.</p>
+          <span data-i18n-skip class="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-bold text-gold group-hover:text-goldLight transition">Buka Folder Drive <span>↗</span></span>
+        </a>
+        <a href="https://drive.google.com/drive/folders/10OpTqwfgFlJBNMh9Vb4L_VErn3RTMvbU?usp=sharing" target="_blank" rel="noopener" data-category="graphic" aria-label="Buka folder Google Drive Desain Content"
+           class="project-card gfx-card group rounded-2xl overflow-hidden flex flex-col p-6 sm:p-7 text-cream">
+          <div class="flex items-start justify-between">
+            <span data-i18n-skip class="font-serif text-5xl leading-none text-gold/90">02</span>
+            <span class="w-12 h-12 rounded-full border border-gold/60 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-navy transition">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6"/></svg>
+            </span>
+          </div>
+          <h3 data-i18n-skip class="mt-8 text-2xl sm:text-3xl text-cream">Desain Content</h3>
+          <p data-i18n-skip class="mt-2 text-sm text-cream/75 leading-relaxed flex-1">Desain konten media sosial, poster, dan materi promosi yang menarik perhatian.</p>
+          <span data-i18n-skip class="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-bold text-gold group-hover:text-goldLight transition">Buka Folder Drive <span>↗</span></span>
+        </a>
+        <a href="https://drive.google.com/drive/folders/10TJWQfeHEyT-WyA-CsTwy8hpXwkynMCB?usp=share_link" target="_blank" rel="noopener" data-category="graphic" aria-label="Buka folder Google Drive Ilustrasi"
+           class="project-card gfx-card group rounded-2xl overflow-hidden flex flex-col p-6 sm:p-7 text-cream">
+          <div class="flex items-start justify-between">
+            <span data-i18n-skip class="font-serif text-5xl leading-none text-gold/90">03</span>
+            <span class="w-12 h-12 rounded-full border border-gold/60 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-navy transition">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>
+            </span>
+          </div>
+          <h3 data-i18n-skip class="mt-8 text-2xl sm:text-3xl text-cream">Ilustrasi</h3>
+          <p data-i18n-skip class="mt-2 text-sm text-cream/75 leading-relaxed flex-1">Ilustrasi kustom dengan karakter visual yang khas dan penuh cerita.</p>
+          <span data-i18n-skip class="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-bold text-gold group-hover:text-goldLight transition">Buka Folder Drive <span>↗</span></span>
+        </a>
+        </div>
+      </div>
+
       <!-- Web design projects: brand-colored borders, whole card is a link -->
-      <div id="web-design-block" class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+      <div id="web-design-block" class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
         <a href="https://krimerbubuk.com" target="_blank" rel="noopener" data-category="uiux" aria-label="Open krimerbubuk.com"
            class="project-card web-card web-horeka group rounded-2xl overflow-hidden flex flex-row items-stretch">
           <div class="web-thumb w-[42%] shrink-0 flex items-center justify-center">
@@ -796,8 +859,8 @@
         </a>
         <a href="https://bumbu.krimerbubuk.com" target="_blank" rel="noopener" data-category="uiux" aria-label="Open bumbu.krimerbubuk.com"
            class="project-card web-card web-bumbu group rounded-2xl overflow-hidden flex flex-row items-stretch">
-          <div class="web-thumb w-[42%] shrink-0 flex items-center justify-center">
-            <img src="assets/logo-bumbu-minang.jpg" alt="Logo Bumbu Minang" loading="lazy" class="w-full h-full object-contain" />
+          <div class="web-thumb web-thumb-full relative w-[42%] shrink-0 min-h-[150px]">
+            <img src="assets/logo-bumbu-minang.jpg" alt="Logo Bumbu Minang" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
           </div>
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-center gap-1.5 min-w-0">
             <span data-i18n-skip class="text-[10px] uppercase tracking-[0.2em] font-semibold web-tag">Website • E-Commerce</span>
@@ -870,6 +933,10 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           Instagram
         </a>
+        <a href="https://www.tiktok.com/@baarrds?_r=1&amp;_t=ZS-9CDO6eMMAuP" target="_blank" rel="noopener" class="social-link inline-flex items-center gap-3 px-5 py-3 rounded-full border border-gold/40 text-cream/85 text-xs uppercase tracking-[0.18em] font-semibold" aria-label="TikTok">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>
+          TikTok
+        </a>
         <a href="mailto:vernanndog@gmail.com" class="social-link inline-flex items-center gap-3 px-5 py-3 rounded-full border border-gold/40 text-cream/85 text-xs uppercase tracking-[0.18em] font-semibold" aria-label="Gmail">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           Gmail
@@ -931,6 +998,8 @@
         const show = category === 'all' || card.dataset.category === category;
         card.style.display = show ? 'flex' : 'none';
       });
+      const gb = document.getElementById('graphic-block');
+      if (gb) gb.style.display = (category === 'all' || category === 'graphic') ? '' : 'none';
       const wb = document.getElementById('web-design-block');
       if (wb) wb.style.display = (category === 'all' || category === 'uiux') ? '' : 'none';
       if (window.gsap && !prefersReduced) {
@@ -976,7 +1045,7 @@
   <script>
     (function () {
       const EL = {"Transforming ideas into visually compelling designs that communicate messages clearly and effectively. Where <span class=\"text-navy font-medium\">creativity meets simplicity</span>.": "Mengubah ide menjadi desain visual yang memikat dan menyampaikan pesan dengan jelas dan efektif. Di mana <span class=\"text-navy font-medium\">kreativitas bertemu kesederhanaan</span>.", "Design is more than aesthetics—it’s <span class=\"font-serif italic font-semibold text-gold\">meaningful storytelling</span>.": "Desain lebih dari sekadar estetika—ia adalah <span class=\"font-serif italic font-semibold text-gold\">bercerita dengan makna</span>.", "I'm <strong class=\"text-navy font-semibold\">Okan Barden Vernando</strong>, a Graphic Designer with a passion for creativity, visual storytelling, and meaningful design.": "Saya <strong class=\"text-navy font-semibold\">Okan Barden Vernando</strong>, seorang Desainer Grafis yang bersemangat dalam kreativitas, visual storytelling, dan desain yang bermakna.", "Graphic<br>Design": "Desain<br>Grafis", "UI / UX<br>Design": "Desain<br>UI / UX", "Front-end<br>Development": "Pengembangan<br>Front-end", "LEARN. <span class=\"font-serif italic text-gold\">UI DESIGN</span>": "BELAJAR. <span class=\"font-serif italic text-gold\">DESAIN UI</span>", "Let’s connect and create something <span class=\"font-serif italic text-gold font-normal\">meaningful</span> together.": "Mari terhubung dan menciptakan sesuatu yang <span class=\"font-serif italic text-gold font-normal\">bermakna</span> bersama."};
-      const TX = {"About Me": "Tentang Saya", "My Skills": "Keahlian", "Philosophy": "Filosofi", "Learn. UI": "Belajar. UI", "Portfolio": "Portofolio", "Contact": "Kontak", "Graphic Designer & Visual Storyteller": "Desainer Grafis & Visual Storyteller", "Explore My Works": "Lihat Karya Saya", "Discover My Story": "Kenali Cerita Saya", "Visual Identity": "Identitas Visual", "UI / UX Design": "Desain UI / UX", "Front-End Craft": "Keahlian Front-End", "Dual Discipline": "Dua Disiplin", "Part Artist • Part Visual Storyteller": "Sebagian Seniman • Sebagian Visual Storyteller", "I enjoy transforming ideas into visually compelling designs that communicate messages clearly and effectively. From branding and visual identity to digital design, I believe every design has a story to tell and a purpose to serve.": "Saya senang mengubah ide menjadi desain visual yang memikat dan menyampaikan pesan dengan jelas dan efektif. Dari branding dan identitas visual hingga desain digital, saya percaya setiap desain punya cerita untuk disampaikan dan tujuan untuk dilayani.", "For me, design is more than just aesthetics. It's about creating meaningful visual experiences, exploring new ideas, and turning imagination into something impactful.": "Bagi saya, desain lebih dari sekadar estetika. Desain adalah tentang menciptakan pengalaman visual yang bermakna, menjelajahi ide baru, dan mengubah imajinasi menjadi sesuatu yang berdampak.", "Creative Core": "Inti Kreatif", "Part Artist": "Sebagian Seniman", "Turning ideas into visually stunning designs.": "Mengubah ide menjadi desain yang memukau.", "UI Design": "Desain UI", "UX Design": "Desain UX", "Design Systems": "Sistem Desain", "Interaction Design": "Desain Interaksi", "Making It Pop": "Bikin Tampil Menonjol", "Technical Craft": "Keahlian Teknis", "Part Visual Storyteller": "Sebagian Visual Storyteller", "Bridging creativity with technology.": "Menjembatani kreativitas dengan teknologi.", "Front-end Development": "Pengembangan Front-end", "“Design is more than a hobby, it's my passion.”": "“Desain lebih dari sekadar hobi, ini adalah passion saya.”", "Behind The Canvas": "Di Balik Kanvas", "Random Facts": "Fakta Acak", "I'm passionate about exploring creativity.": "Saya bersemangat menjelajahi kreativitas.", "I enjoy discovering new design inspirations.": "Saya suka menemukan inspirasi desain baru.", "I love creating things from scratch.": "Saya suka membuat sesuatu dari nol.", "I'm a big fan of minimalist aesthetics.": "Saya penggemar berat estetika minimalis.", "I enjoy experimenting with colors and typography.": "Saya suka bereksperimen dengan warna dan tipografi.", "I believe great design is in the details.": "Saya percaya desain yang hebat ada pada detailnya.", "I'm always curious about new ideas.": "Saya selalu penasaran dengan ide-ide baru.", "Coffee keeps my creativity flowing. ☕": "Kopi menjaga kreativitas saya tetap mengalir. ☕", "A creative mind with a passion for design, bringing ideas to life through visual storytelling.": "Pikiran kreatif dengan passion di dunia desain, menghidupkan ide melalui visual storytelling.", "Illustration": "Ilustrasi", "Creative Manifesto": "Manifesto Kreatif", "Principles Behind Every Pixel": "Prinsip di Balik Setiap Piksel", "My Design Philosophy": "Filosofi Desain Saya", "My Design Approach": "Pendekatan Desain Saya", "My Story": "Cerita Saya", "01 — Purpose Over Decoration": "01 — Tujuan di Atas Dekorasi", "I believe great design starts with simple ideas and thoughtful decisions. Every visual element has a purpose, from color and typography to layout and composition.": "Saya percaya desain yang hebat berawal dari ide sederhana dan keputusan yang matang. Setiap elemen visual punya tujuan, mulai dari warna dan tipografi hingga tata letak dan komposisi.", "My approach is to create designs that are not only visually appealing but also meaningful, functional, and easy to understand.": "Pendekatan saya adalah membuat desain yang tidak hanya menarik secara visual, tetapi juga bermakna, fungsional, dan mudah dipahami.", "“For me, good design is where creativity meets simplicity.”": "“Bagi saya, desain yang baik adalah tempat kreativitas bertemu kesederhanaan.”", "02 — Systems & Consistency": "02 — Sistem & Konsistensi", "I believe a strong design system is the foundation of consistent and meaningful visual experiences.": "Saya percaya sistem desain yang kuat adalah fondasi pengalaman visual yang konsisten dan bermakna.", "Through the use of colors, typography, layouts, and visual elements, I aim to create designs that are cohesive, functional, and visually appealing.": "Melalui penggunaan warna, tipografi, tata letak, dan elemen visual, saya berupaya menciptakan desain yang kohesif, fungsional, dan menarik secara visual.", "“My goal is to bring creativity and consistency together in every design I create.”": "“Tujuan saya adalah memadukan kreativitas dan konsistensi dalam setiap desain yang saya buat.”", "03 — Curiosity & Evolution": "03 — Rasa Ingin Tahu & Evolusi", "Every designer has a story, and this is mine. My journey into the world of design began with curiosity and a passion for creativity. I enjoy exploring visual ideas, experimenting with different styles, and turning imagination into meaningful designs.": "Setiap desainer punya cerita, dan inilah cerita saya. Perjalanan saya di dunia desain bermula dari rasa ingin tahu dan passion pada kreativitas. Saya senang menjelajahi ide visual, bereksperimen dengan beragam gaya, dan mengubah imajinasi menjadi desain yang bermakna.", "Throughout my journey, I've continued to learn, grow, and challenge myself through various creative projects, from graphic design and branding to digital experiences.": "Sepanjang perjalanan ini, saya terus belajar, berkembang, dan menantang diri sendiri lewat berbagai proyek kreatif, dari desain grafis dan branding hingga pengalaman digital.", "“This portfolio is a reflection of my creative journey, the things I've learned, and the passion that drives me to keep creating.”": "“Portofolio ini adalah cerminan perjalanan kreatif saya, hal-hal yang telah saya pelajari, dan passion yang mendorong saya untuk terus berkarya.”", "Core Pillars": "Pilar Utama", "Clarity & Purpose": "Kejelasan & Tujuan", "Intentional typography, hierarchy, and visual balance.": "Tipografi, hierarki, dan keseimbangan visual yang disengaja.", "Cohesive Design Systems": "Sistem Desain yang Kohesif", "Scalable tokens, reusable components, and unified brand language.": "Token yang skalabel, komponen yang dapat dipakai ulang, dan bahasa merek yang menyatu.", "Continuous Craft": "Keahlian yang Terus Berkembang", "Bridging graphic storytelling with interactive front-end code.": "Menjembatani storytelling grafis dengan kode front-end yang interaktif.", "Knowledge & Craft": "Pengetahuan & Keahlian", "Explore my approach to learning and creating meaningful user interfaces.": "Jelajahi cara saya belajar dan menciptakan antarmuka pengguna yang bermakna.", "As a creative designer passionate about UI/UX and visual design, I enjoy exploring new techniques, understanding design principles, and creating intuitive digital experiences.": "Sebagai desainer kreatif yang bersemangat di bidang UI/UX dan desain visual, saya senang mengeksplorasi teknik baru, memahami prinsip desain, dan menciptakan pengalaman digital yang intuitif.", "Through my projects and creative journey, I aim to continuously learn, grow, and share my knowledge of design.": "Melalui proyek dan perjalanan kreatif saya, saya ingin terus belajar, berkembang, dan membagikan pengetahuan saya tentang desain.", "01 / Principle": "Prinsip 01", "02 / Principle": "Prinsip 02", "03 / Principle": "Prinsip 03", "Visual Hierarchy & Rhythm": "Hierarki Visual & Ritme", "Guiding user attention effortlessly through scale, contrast, and whitespace.": "Mengarahkan perhatian pengguna dengan mulus lewat skala, kontras, dan ruang kosong.", "Intuitive Interaction Flows": "Alur Interaksi yang Intuitif", "Designing micro-interactions that feel natural, responsive, and human.": "Merancang mikro-interaksi yang terasa alami, responsif, dan manusiawi.", "Design-to-Code Fidelity": "Kesetiaan Desain ke Kode", "Translating Figma systems cleanly into semantic HTML, CSS, and JavaScript.": "Menerjemahkan sistem Figma secara rapi ke HTML semantik, CSS, dan JavaScript.", "Featured Works & Portfolio": "Karya Pilihan & Portofolio", "Selected Creative Explorations": "Eksplorasi Kreatif Pilihan", "My creative journey is reflected through a collection of design projects, visual experiments, and creative explorations—from graphic design and branding to UI/UX design.": "Perjalanan kreatif saya tercermin lewat kumpulan proyek desain, eksperimen visual, dan eksplorasi kreatif—dari desain grafis dan branding hingga desain UI/UX.", "All": "Semua", "UI / UX": "UI / UX", "Graphic & Illustration": "Grafis & Ilustrasi", "Brand Identity": "Identitas Merek", "Artisanal Coffee House": "Kedai Kopi Artisan", "Aurelia Visual Identity System": "Sistem Identitas Visual Aurelia", "Complete brand identity, packaging typography, and gold-foil stationery crafted around minimalist warmth.": "Identitas merek lengkap, tipografi kemasan, dan alat tulis berlapis foil emas yang dirancang dengan kehangatan minimalis.", "View Case Study": "Lihat Studi Kasus", "UI / UX & Design System": "UI / UX & Sistem Desain", "Component Library & Web App": "Pustaka Komponen & Aplikasi Web", "Intuitive interface design and modular component system built for seamless creative collaboration.": "Desain antarmuka intuitif dan sistem komponen modular untuk kolaborasi kreatif yang mulus.", "Editorial Poster Series": "Seri Poster Editorial", "Experimental poster series exploring contrast, custom geometric illustrations, and expressive typography.": "Seri poster eksperimental yang mengeksplorasi kontras, ilustrasi geometris kustom, dan tipografi ekspresif.", "Branding & Packaging": "Branding & Kemasan", "UI / UX & Front-end Prototype": "UI / UX & Prototipe Front-end", "Graphic Design & Illustration": "Desain Grafis & Ilustrasi", "A comprehensive visual identity system combining editorial serif typography with warm neutral tones and tactile packaging details. Designed to communicate heritage, craft, and simplicity.": "Sistem identitas visual menyeluruh yang memadukan tipografi serif editorial dengan nuansa netral hangat dan detail kemasan yang taktil. Dirancang untuk menyampaikan warisan, keahlian, dan kesederhanaan.", "An end-to-end UI/UX design system featuring structured grid layouts, accessible contrast tokens, and interactive front-end prototypes in HTML, CSS, and JavaScript.": "Sistem desain UI/UX end-to-end dengan tata letak grid terstruktur, token kontras yang aksesibel, dan prototipe front-end interaktif dalam HTML, CSS, dan JavaScript.", "A visual exploration blending bold typographic hierarchy with custom vector illustrations to tell atmospheric stories through print and digital posters.": "Eksplorasi visual yang memadukan hierarki tipografi tegas dengan ilustrasi vektor kustom untuk menceritakan kisah beratmosfer lewat poster cetak dan digital.", "Close Preview": "Tutup Pratinjau", "Feel free to reach out to me through social media or send me an email. I'd be happy to hear from you and discuss new creative opportunities.": "Jangan ragu menghubungi saya lewat media sosial atau kirim email. Saya senang mendengar kabar Anda dan membahas peluang kreatif baru.", "Send Me An Email": "Kirim Email", "Copy Email Address": "Salin Alamat Email", "Email Copied ✓": "Email Tersalin ✓", "© 2026 Okan Barden Vernando. Crafted with purpose & simplicity.": "© 2026 Okan Barden Vernando. Dibuat dengan tujuan & kesederhanaan.", "Okan Barden Vernando — Graphic Designer & Visual Storyteller": "Okan Barden Vernando — Desainer Grafis & Visual Storyteller"};
+      const TX = {"Graphic Design": "Desain Grafis", "Turning ideas into visually stunning graphic designs.": "Mengubah ide menjadi desain grafis yang memukau.", "If ideas could be turned into money, I'd probably have retired by now.": "Kalau ide bisa diuangkan, mungkin sekarang sudah pensiun.", "Logo Design": "Desain Logo", "Content Design": "Desain Konten", "Illustration": "Ilustrasi", "Graphic Design Works": "Karya Desain Grafis", "About Me": "Tentang Saya", "My Skills": "Keahlian", "Philosophy": "Filosofi", "Learn. UI": "Belajar. UI", "Portfolio": "Portofolio", "Contact": "Kontak", "Graphic Designer & Visual Storyteller": "Desainer Grafis & Visual Storyteller", "Explore My Works": "Lihat Karya Saya", "Discover My Story": "Kenali Cerita Saya", "Visual Identity": "Identitas Visual", "UI / UX Design": "Desain UI / UX", "Front-End Craft": "Keahlian Front-End", "Dual Discipline": "Dua Disiplin", "Part Artist • Part Visual Storyteller": "Sebagian Seniman • Sebagian Visual Storyteller", "I enjoy transforming ideas into visually compelling designs that communicate messages clearly and effectively. From branding and visual identity to digital design, I believe every design has a story to tell and a purpose to serve.": "Saya senang mengubah ide menjadi desain visual yang memikat dan menyampaikan pesan dengan jelas dan efektif. Dari branding dan identitas visual hingga desain digital, saya percaya setiap desain punya cerita untuk disampaikan dan tujuan untuk dilayani.", "For me, design is more than just aesthetics. It's about creating meaningful visual experiences, exploring new ideas, and turning imagination into something impactful.": "Bagi saya, desain lebih dari sekadar estetika. Desain adalah tentang menciptakan pengalaman visual yang bermakna, menjelajahi ide baru, dan mengubah imajinasi menjadi sesuatu yang berdampak.", "Creative Core": "Inti Kreatif", "Part Artist": "Sebagian Seniman", "Turning ideas into visually stunning designs.": "Mengubah ide menjadi desain yang memukau.", "UI Design": "Desain UI", "UX Design": "Desain UX", "Design Systems": "Sistem Desain", "Interaction Design": "Desain Interaksi", "Making It Pop": "Bikin Tampil Menonjol", "Technical Craft": "Keahlian Teknis", "Part Visual Storyteller": "Sebagian Visual Storyteller", "Bridging creativity with technology.": "Menjembatani kreativitas dengan teknologi.", "Front-end Development": "Pengembangan Front-end", "“Design is more than a hobby, it's my passion.”": "“Desain lebih dari sekadar hobi, ini adalah passion saya.”", "Behind The Canvas": "Di Balik Kanvas", "Random Facts": "Fakta Acak", "I'm passionate about exploring creativity.": "Saya bersemangat menjelajahi kreativitas.", "I enjoy discovering new design inspirations.": "Saya suka menemukan inspirasi desain baru.", "I love creating things from scratch.": "Saya suka membuat sesuatu dari nol.", "I'm a big fan of minimalist aesthetics.": "Saya penggemar berat estetika minimalis.", "I enjoy experimenting with colors and typography.": "Saya suka bereksperimen dengan warna dan tipografi.", "I believe great design is in the details.": "Saya percaya desain yang hebat ada pada detailnya.", "I'm always curious about new ideas.": "Saya selalu penasaran dengan ide-ide baru.", "Coffee keeps my creativity flowing. ☕": "Kopi menjaga kreativitas saya tetap mengalir. ☕", "A creative mind with a passion for design, bringing ideas to life through visual storytelling.": "Pikiran kreatif dengan passion di dunia desain, menghidupkan ide melalui visual storytelling.", "Illustration": "Ilustrasi", "Creative Manifesto": "Manifesto Kreatif", "Principles Behind Every Pixel": "Prinsip di Balik Setiap Piksel", "My Design Philosophy": "Filosofi Desain Saya", "My Design Approach": "Pendekatan Desain Saya", "My Story": "Cerita Saya", "01 — Purpose Over Decoration": "01 — Tujuan di Atas Dekorasi", "I believe great design starts with simple ideas and thoughtful decisions. Every visual element has a purpose, from color and typography to layout and composition.": "Saya percaya desain yang hebat berawal dari ide sederhana dan keputusan yang matang. Setiap elemen visual punya tujuan, mulai dari warna dan tipografi hingga tata letak dan komposisi.", "My approach is to create designs that are not only visually appealing but also meaningful, functional, and easy to understand.": "Pendekatan saya adalah membuat desain yang tidak hanya menarik secara visual, tetapi juga bermakna, fungsional, dan mudah dipahami.", "“For me, good design is where creativity meets simplicity.”": "“Bagi saya, desain yang baik adalah tempat kreativitas bertemu kesederhanaan.”", "02 — Systems & Consistency": "02 — Sistem & Konsistensi", "I believe a strong design system is the foundation of consistent and meaningful visual experiences.": "Saya percaya sistem desain yang kuat adalah fondasi pengalaman visual yang konsisten dan bermakna.", "Through the use of colors, typography, layouts, and visual elements, I aim to create designs that are cohesive, functional, and visually appealing.": "Melalui penggunaan warna, tipografi, tata letak, dan elemen visual, saya berupaya menciptakan desain yang kohesif, fungsional, dan menarik secara visual.", "“My goal is to bring creativity and consistency together in every design I create.”": "“Tujuan saya adalah memadukan kreativitas dan konsistensi dalam setiap desain yang saya buat.”", "03 — Curiosity & Evolution": "03 — Rasa Ingin Tahu & Evolusi", "Every designer has a story, and this is mine. My journey into the world of design began with curiosity and a passion for creativity. I enjoy exploring visual ideas, experimenting with different styles, and turning imagination into meaningful designs.": "Setiap desainer punya cerita, dan inilah cerita saya. Perjalanan saya di dunia desain bermula dari rasa ingin tahu dan passion pada kreativitas. Saya senang menjelajahi ide visual, bereksperimen dengan beragam gaya, dan mengubah imajinasi menjadi desain yang bermakna.", "Throughout my journey, I've continued to learn, grow, and challenge myself through various creative projects, from graphic design and branding to digital experiences.": "Sepanjang perjalanan ini, saya terus belajar, berkembang, dan menantang diri sendiri lewat berbagai proyek kreatif, dari desain grafis dan branding hingga pengalaman digital.", "“This portfolio is a reflection of my creative journey, the things I've learned, and the passion that drives me to keep creating.”": "“Portofolio ini adalah cerminan perjalanan kreatif saya, hal-hal yang telah saya pelajari, dan passion yang mendorong saya untuk terus berkarya.”", "Core Pillars": "Pilar Utama", "Clarity & Purpose": "Kejelasan & Tujuan", "Intentional typography, hierarchy, and visual balance.": "Tipografi, hierarki, dan keseimbangan visual yang disengaja.", "Cohesive Design Systems": "Sistem Desain yang Kohesif", "Scalable tokens, reusable components, and unified brand language.": "Token yang skalabel, komponen yang dapat dipakai ulang, dan bahasa merek yang menyatu.", "Continuous Craft": "Keahlian yang Terus Berkembang", "Bridging graphic storytelling with interactive front-end code.": "Menjembatani storytelling grafis dengan kode front-end yang interaktif.", "Knowledge & Craft": "Pengetahuan & Keahlian", "Explore my approach to learning and creating meaningful user interfaces.": "Jelajahi cara saya belajar dan menciptakan antarmuka pengguna yang bermakna.", "As a creative designer passionate about UI/UX and visual design, I enjoy exploring new techniques, understanding design principles, and creating intuitive digital experiences.": "Sebagai desainer kreatif yang bersemangat di bidang UI/UX dan desain visual, saya senang mengeksplorasi teknik baru, memahami prinsip desain, dan menciptakan pengalaman digital yang intuitif.", "Through my projects and creative journey, I aim to continuously learn, grow, and share my knowledge of design.": "Melalui proyek dan perjalanan kreatif saya, saya ingin terus belajar, berkembang, dan membagikan pengetahuan saya tentang desain.", "01 / Principle": "Prinsip 01", "02 / Principle": "Prinsip 02", "03 / Principle": "Prinsip 03", "Visual Hierarchy & Rhythm": "Hierarki Visual & Ritme", "Guiding user attention effortlessly through scale, contrast, and whitespace.": "Mengarahkan perhatian pengguna dengan mulus lewat skala, kontras, dan ruang kosong.", "Intuitive Interaction Flows": "Alur Interaksi yang Intuitif", "Designing micro-interactions that feel natural, responsive, and human.": "Merancang mikro-interaksi yang terasa alami, responsif, dan manusiawi.", "Design-to-Code Fidelity": "Kesetiaan Desain ke Kode", "Translating Figma systems cleanly into semantic HTML, CSS, and JavaScript.": "Menerjemahkan sistem Figma secara rapi ke HTML semantik, CSS, dan JavaScript.", "Featured Works & Portfolio": "Karya Pilihan & Portofolio", "Selected Creative Explorations": "Eksplorasi Kreatif Pilihan", "My creative journey is reflected through a collection of design projects, visual experiments, and creative explorations—from graphic design and branding to UI/UX design.": "Perjalanan kreatif saya tercermin lewat kumpulan proyek desain, eksperimen visual, dan eksplorasi kreatif—dari desain grafis dan branding hingga desain UI/UX.", "All": "Semua", "UI / UX": "UI / UX", "Graphic & Illustration": "Grafis & Ilustrasi", "Brand Identity": "Identitas Merek", "Artisanal Coffee House": "Kedai Kopi Artisan", "Aurelia Visual Identity System": "Sistem Identitas Visual Aurelia", "Complete brand identity, packaging typography, and gold-foil stationery crafted around minimalist warmth.": "Identitas merek lengkap, tipografi kemasan, dan alat tulis berlapis foil emas yang dirancang dengan kehangatan minimalis.", "View Case Study": "Lihat Studi Kasus", "UI / UX & Design System": "UI / UX & Sistem Desain", "Component Library & Web App": "Pustaka Komponen & Aplikasi Web", "Intuitive interface design and modular component system built for seamless creative collaboration.": "Desain antarmuka intuitif dan sistem komponen modular untuk kolaborasi kreatif yang mulus.", "Editorial Poster Series": "Seri Poster Editorial", "Experimental poster series exploring contrast, custom geometric illustrations, and expressive typography.": "Seri poster eksperimental yang mengeksplorasi kontras, ilustrasi geometris kustom, dan tipografi ekspresif.", "Branding & Packaging": "Branding & Kemasan", "UI / UX & Front-end Prototype": "UI / UX & Prototipe Front-end", "Graphic Design & Illustration": "Desain Grafis & Ilustrasi", "A comprehensive visual identity system combining editorial serif typography with warm neutral tones and tactile packaging details. Designed to communicate heritage, craft, and simplicity.": "Sistem identitas visual menyeluruh yang memadukan tipografi serif editorial dengan nuansa netral hangat dan detail kemasan yang taktil. Dirancang untuk menyampaikan warisan, keahlian, dan kesederhanaan.", "An end-to-end UI/UX design system featuring structured grid layouts, accessible contrast tokens, and interactive front-end prototypes in HTML, CSS, and JavaScript.": "Sistem desain UI/UX end-to-end dengan tata letak grid terstruktur, token kontras yang aksesibel, dan prototipe front-end interaktif dalam HTML, CSS, dan JavaScript.", "A visual exploration blending bold typographic hierarchy with custom vector illustrations to tell atmospheric stories through print and digital posters.": "Eksplorasi visual yang memadukan hierarki tipografi tegas dengan ilustrasi vektor kustom untuk menceritakan kisah beratmosfer lewat poster cetak dan digital.", "Close Preview": "Tutup Pratinjau", "Feel free to reach out to me through social media or send me an email. I'd be happy to hear from you and discuss new creative opportunities.": "Jangan ragu menghubungi saya lewat media sosial atau kirim email. Saya senang mendengar kabar Anda dan membahas peluang kreatif baru.", "Send Me An Email": "Kirim Email", "Copy Email Address": "Salin Alamat Email", "Email Copied ✓": "Email Tersalin ✓", "© 2026 Okan Barden Vernando. Crafted with purpose & simplicity.": "© 2026 Okan Barden Vernando. Dibuat dengan tujuan & kesederhanaan.", "Okan Barden Vernando — Graphic Designer & Visual Storyteller": "Okan Barden Vernando — Desainer Grafis & Visual Storyteller"};
       const norm = s => s.replace(/\s+/g, ' ').trim();
       const origEl = new Map(), origTx = new Map();
       const root = document.documentElement;
@@ -1217,9 +1286,17 @@
         y: 16, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out',
         scrollTrigger: { trigger: '#portfolio .filter-btn', start: 'top 90%' }
       });
-      gsap.from('#portfolio .project-card', {
+      gsap.from('#graphic-block .project-card', {
+        y: 80, opacity: 0, duration: 0.9, stagger: 0.16, ease: 'power3.out',
+        scrollTrigger: { trigger: '#graphic-block .grid', start: 'top 88%' }
+      });
+      gsap.from('#web-design-block .project-card', {
         y: 80, opacity: 0, duration: 0.9, stagger: 0.16, ease: 'power3.out',
         scrollTrigger: { trigger: '#web-design-block', start: 'top 90%' }
+      });
+      gsap.from('#portfolio-grid .project-card', {
+        y: 60, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out',
+        scrollTrigger: { trigger: '#portfolio-grid', start: 'top 92%' }
       });
       document.querySelectorAll('#portfolio .project-card').forEach(card => {
         const head = card.firstElementChild;

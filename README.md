@@ -13,7 +13,12 @@
 - Mode gelap / terang (default gelap, pilihan tersimpan)
 - Portofolio memuat website live: krimerbubuk.com dan bumbu.krimerbubuk.com (kartu dengan border emas, responsif desktop & HP)
 - Foto hero tanpa frame, kartu identitas di bawah-tengah foto
-- Kontak: WhatsApp, Instagram, Gmail
+- Fokus Graphic Designer: 3 kartu karya di Portfolio (Desain Logo, Desain Content, Ilustrasi) yang membuka folder Google Drive
+- Logo Bumbu Minang tampil full-bleed pada kartu website
+- Kontak: WhatsApp, Instagram, TikTok, Gmail
 
 ## Cara Menjalankan
 Cukup buka file `index.html` langsung di browser (butuh internet untuk Tailwind, GSAP, dan Google Fonts), atau upload seluruh isi folder ini ke layanan hosting statis seperti GitHub Pages, Netlify, atau Vercel.
+
+## Palet Warna
+Black #000000 · Charcoal #1A1A1A · Gray #4D4D4D · Gold #D4AF37 · Cream #F5F5F5 · Silver Gray #A6A6A6. Mode terang = latar Cream, mode gelap = latar Black/Charcoal (tombol bulan/matahari di navbar).
