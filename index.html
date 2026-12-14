@@ -151,13 +151,8 @@
       transition: color .25s ease, background .25s ease;
     }
     .nav-link:hover { color: #D4AF37; }
-    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .nav-scroll {
-      -webkit-overflow-scrolling: touch;
-      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 22px), transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 22px), transparent 100%);
-    }
+    #burger[aria-expanded="false"] .icon-close { display: none; }
+    #burger[aria-expanded="true"] .icon-dots { display: none; }
     .nav-link.is-active { background: #000000; color: #F5F5F5; }
     .nav-link.is-active:hover { color: #E6C65C; }
     .logo-photo {
@@ -352,20 +347,11 @@
             Contact
           </a>
           <button id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
-                  class="hidden w-11 h-11 rounded-full border border-navy/15 flex-col items-center justify-center gap-1.5">
-            <span class="burger-line"></span>
-            <span class="burger-line"></span>
+                  class="flex lg:hidden w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-navy/15 items-center justify-center text-navy">
+            <svg class="icon-dots w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>
+            <svg class="icon-close w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
           </button>
         </div>
-        <!-- Mobile/tablet: all menu items always visible -->
-        <nav id="nav-scroll" class="nav-scroll no-scrollbar lg:hidden order-1 flex-1 min-w-0 flex flex-nowrap items-center gap-x-0.5 overflow-x-auto pl-2 pr-5 text-[10px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.14em] font-semibold text-navy/80" aria-label="Main (compact)">
-          <a href="#about" class="nav-link !px-2.5 !py-1.5 sm:!px-3.5 whitespace-nowrap shrink-0" data-nav="about">About Me</a>
-          <a href="#skills" class="nav-link !px-2.5 !py-1.5 sm:!px-3.5 whitespace-nowrap shrink-0" data-nav="skills">My Skills</a>
-          <a href="#philosophy" class="nav-link !px-2.5 !py-1.5 sm:!px-3.5 whitespace-nowrap shrink-0" data-nav="philosophy">Philosophy</a>
-          <a href="#learn-ui" class="nav-link !px-2.5 !py-1.5 sm:!px-3.5 whitespace-nowrap shrink-0" data-nav="learn-ui">Learn. UI</a>
-          <a href="#portfolio" class="nav-link !px-2.5 !py-1.5 sm:!px-3.5 whitespace-nowrap shrink-0" data-nav="portfolio">Portfolio</a>
-          <a href="#contact" class="nav-link sm:hidden !px-2.5 !py-1.5 whitespace-nowrap shrink-0" data-nav="contact">Contact</a>
-        </nav>
       </div>
 
       <!-- Mobile dropdown -->
@@ -1144,14 +1130,14 @@
           } else {
             gsap.to(menu, { y: -10, opacity: 0, duration: 0.2, ease: 'power2.in', onComplete: () => menu.classList.add('hidden') });
           }
-          const lines = burger.querySelectorAll('.burger-line');
-          gsap.to(lines[0], { y: open ? 3.75 : 0, rotate: open ? 45 : 0, duration: 0.3 });
-          gsap.to(lines[1], { y: open ? -3.75 : 0, rotate: open ? -45 : 0, duration: 0.3 });
         } else {
           menu.classList.toggle('hidden', !open);
         }
       }
       burger.addEventListener('click', () => setMenu(!menuOpen));
+      document.addEventListener('click', e => {
+        if (menuOpen && !menu.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+      });
       document.querySelectorAll('.m-link').forEach(l => l.addEventListener('click', () => setMenu(false)));
 
       if (!window.gsap || !window.ScrollTrigger) return;
@@ -1421,18 +1407,6 @@
       };
 
       if (!initGsap()) addEventListener('load', initGsap);
-    })();
-  </script>
-<script>
-    (function () {
-      const sc = document.getElementById('nav-scroll');
-      if (!sc || !window.MutationObserver) return;
-      new MutationObserver(() => {
-        const a = sc.querySelector('.nav-link.is-active');
-        if (!a || sc.offsetParent === null) return;
-        const target = a.offsetLeft - (sc.clientWidth - a.offsetWidth) / 2;
-        sc.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
-      }).observe(sc, { attributes: true, subtree: true, attributeFilter: ['class'] });
     })();
   </script>
 </body>
