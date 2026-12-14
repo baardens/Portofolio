@@ -306,6 +306,11 @@
     /* DM Serif Display has a single (regular) weight: avoid faux-bold */
     h1, h2, h3, .font-serif, .watermark-text { font-weight: 400 !important; }
     h1 { letter-spacing: -0.015em; }
+    /* Mitsubishi: border sama dengan Horekajogja & Bumbu Minang */
+    .web-mitsu { border-color: #5C3317; outline: 1.5px solid #B58E5A; outline-offset: -7px; }
+    .web-mitsu .web-tag { color: #E60012; }
+    html.dark .web-mitsu { border-color: #B97B45; outline-color: #E0B98A; }
+    html.dark .web-mitsu .web-tag { color: #FF7A82; }
   </style>
 </head>
 <body class="antialiased selection:bg-navy selection:text-cream">
@@ -417,7 +422,7 @@
       <!-- Right Portrait (no frame) + centered identity card -->
       <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
         <div id="hero-arch" class="relative w-full max-w-[150px] sm:max-w-[190px] lg:max-w-[200px]">
-          <img src="assets/hero-portrait.png" alt="Okan Barden Vernando Portrait" class="w-full h-auto object-contain mx-auto drop-shadow-xl relative z-10" />
+          <img src="https://raw.githubusercontent.com/baardens/Portofolio/main/assets/hero-portrait.png" alt="Okan Barden Vernando Portrait" class="w-full h-auto object-contain mx-auto drop-shadow-xl relative z-10" />
         </div>
 
         <!-- Identity Card: bottom-center, symmetric with the photo -->
@@ -843,7 +848,7 @@
         <a href="https://krimerbubuk.com" target="_blank" rel="noopener" data-category="uiux" aria-label="Open krimerbubuk.com"
            class="project-card web-card web-horeka group rounded-2xl overflow-hidden flex flex-row items-stretch">
           <div class="web-thumb w-[42%] shrink-0 flex items-center justify-center">
-            <img src="assets/logo-horekajogja.jpg" alt="Logo Horekajogja" loading="lazy" class="w-full h-full object-contain" />
+            <img src="https://raw.githubusercontent.com/baardens/Portofolio/main/assets/logo-horekajogja.jpg" alt="Logo Horekajogja" loading="lazy" class="w-full h-full object-contain" />
           </div>
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-center gap-1.5 min-w-0">
             <span data-i18n-skip class="text-[10px] uppercase tracking-[0.2em] font-semibold web-tag">Website • Horekajogja</span>
@@ -855,13 +860,25 @@
         <a href="https://bumbu.krimerbubuk.com" target="_blank" rel="noopener" data-category="uiux" aria-label="Open bumbu.krimerbubuk.com"
            class="project-card web-card web-bumbu group rounded-2xl overflow-hidden flex flex-row items-stretch">
           <div class="web-thumb web-thumb-full relative w-[42%] shrink-0 min-h-[150px]">
-            <img src="assets/logo-bumbu-minang.jpg" alt="Logo Bumbu Minang" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+            <img src="https://raw.githubusercontent.com/baardens/Portofolio/main/assets/logo-bumbu-minang.jpg" alt="Logo Bumbu Minang" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
           </div>
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-center gap-1.5 min-w-0">
             <span data-i18n-skip class="text-[10px] uppercase tracking-[0.2em] font-semibold web-tag">Website • E-Commerce</span>
             <h3 data-i18n-skip class="text-base sm:text-lg font-bold text-navy truncate">Bumbu Minang</h3>
             <p class="text-xs sm:text-sm text-muted leading-relaxed line-clamp-2">Online shop for ready-to-cook Minangkabau spice mixes and sambals.</p>
             <span class="mt-1 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] font-bold text-navy group-hover:text-gold transition">Visit <span data-i18n-skip class="normal-case tracking-normal font-semibold truncate">bumbu.krimerbubuk.com</span> <span>↗</span></span>
+          </div>
+        </a>
+        <a href="https://rioooo0590.github.io/mitsubishi-sinar-berlian/#kontak" target="_blank" rel="noopener" data-category="uiux" aria-label="Open Mitsubishi Sinar Berlian website"
+           class="project-card web-card web-mitsu group rounded-2xl overflow-hidden flex flex-row items-stretch lg:col-span-2 w-full lg:w-[calc(50%-0.75rem)] mx-auto">
+          <div class="web-thumb web-thumb-full relative w-[42%] shrink-0 min-h-[150px]">
+            <img src="https://rioooo0590.github.io/mitsubishi-sinar-berlian/images/banner-dealer.png" alt="Banner Dealer Mitsubishi PT. Sinar Berlian Auto Graha" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-[15%_center]" />
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-center gap-1.5 min-w-0">
+            <span data-i18n-skip class="text-[10px] uppercase tracking-[0.2em] font-semibold web-tag">Website • Automotive</span>
+            <h3 data-i18n-skip class="text-base sm:text-lg font-bold text-navy truncate">Mitsubishi Sinar Berlian</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed line-clamp-2">Vehicle catalog and promo website for a Mitsubishi Motors &amp; FUSO dealer.</p>
+            <span class="mt-1 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] font-bold text-navy group-hover:text-gold transition">Visit <span data-i18n-skip class="normal-case tracking-normal font-semibold truncate">Mitsubishi Motors</span> <span>↗</span></span>
           </div>
         </a>
       </div>
