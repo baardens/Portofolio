@@ -382,7 +382,6 @@ footer .contacts a.social{width:48px;height:48px}
 .kenalan .see{display:inline-block;padding:13px 28px;border:1px solid #ffffff33;border-radius:99px;color:#fff}
 .kenalan .see:hover{background:#fff;color:#111}
 .kenalan .contacts{justify-content:center;margin-top:34px}
-@media(prefers-reduced-motion:reduce){.kenalan .pin{position:static}.kenalan .w{opacity:1}}
 
 .potret{position:relative;height:100vh;min-height:480px;background:#e2e2e2;color:#111;overflow:hidden}
 .potret img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:none;mix-blend-mode:multiply}
@@ -390,7 +389,6 @@ footer .contacts a.social{width:48px;height:48px}
 .potret .jalan div{display:flex;width:max-content;animation:jalan 28s linear infinite}
 .potret b{position:absolute;right:24px;bottom:24px;text-align:right;font:700 clamp(15px,2vw,26px)/1.4 Arial,Helvetica,sans-serif;text-shadow:0 0 8px #e2e2e2,0 0 8px #e2e2e2}
 @keyframes jalan{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.potret .jalan div{animation:none}}
 .potret{height:calc(100vh - 70px);height:calc(100svh - 70px)}
 
 .kenalan .more p{max-width:620px;font-size:17px;line-height:1.75;color:#a8a8a8}

@@ -35,7 +35,7 @@ function pageIn(name) {
   if (name === 'lab') {
     // langsung keluarkan semua karya, tanpa perlu klik folder
     autoBurst?.kill();
-    if (!burstDone && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if (!burstDone)
     {
       document.body.classList.add('lab-wait'); // isi di bawah folder menunggu animasi selesai
       autoBurst = gsap.delayedCall(.25, () => { if (location.hash === '#lab') $('.folder').click(); });
@@ -116,7 +116,7 @@ $('.folder').onclick = () => {
   autoBurst?.kill();
   $('#filters [data-f="all"]').click();
   const target = $('.group');
-  if (burstDone || !hasGsap || matchMedia('(prefers-reduced-motion: reduce)').matches) { target.scrollIntoView({ behavior: 'smooth' }); return; }
+  if (burstDone || !hasGsap) { target.scrollIntoView({ behavior: 'smooth' }); return; }
   bursting = burstDone = true;
   workReveals.splice(0).forEach(t => { t.scrollTrigger?.kill(); t.progress(1).kill(); });
   const works = $$('#page-lab .work');
