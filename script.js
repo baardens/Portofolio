@@ -25,25 +25,29 @@ function heroIn() {
   gsap.fromTo('.orb > .tile', { scale: 0 }, { scale: 1, duration: .7, stagger: .06, ease: 'back.out(1.8)' });
   gsap.fromTo('mark', { backgroundSize: '0% 100%' }, { backgroundSize: '100% 100%', duration: .9, delay: .9, ease: 'power2.inOut' });
 }
+let autoBurst, burstDone = false; // animasi karya hanya sekali per kunjungan
 function pageIn(name) {
   if (!hasGsap) return;
   if (name === 'home') { if (!$('#intro')) heroIn(); }
   if (name === 'meet') {
-    gsap.fromTo('.intro-me > div > *', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .08, ease: 'power3.out' });
     gsap.fromTo('.portrait.big', { x: 60, opacity: 0, rotate: 4 }, { x: 0, opacity: 1, rotate: 0, duration: 1, ease: 'power3.out' });
   }
   if (name === 'lab') {
-    gsap.fromTo('.folder', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'back.out(1.6)' });
-    // logo keluar dari folder, tampil sebentar, lalu masuk lagi
-    gsap.killTweensOf('.sheet');
-    gsap.timeline({ delay: .3 })
-      .fromTo('.sheet', { y: 140 }, { y: 0, duration: .7, stagger: .1, ease: 'back.out(2)' })
-      .to('.sheet', { y: 140, duration: .6, stagger: .08, ease: 'back.in(1.4)' }, '+=1.6');
+    // langsung keluarkan semua karya, tanpa perlu klik folder
+    autoBurst?.kill();
+    if (!burstDone && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    {
+      document.body.classList.add('lab-wait'); // isi di bawah folder menunggu animasi selesai
+      autoBurst = gsap.delayedCall(.25, () => { if (location.hash === '#lab') $('.folder').click(); });
+    }
+    if (!burstDone) gsap.fromTo('.folder', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'back.out(1.6)' });
+    gsap.set('.sheet', { y: 140 }); // isi tetap di dalam folder sampai semua karya keluar
   }
 }
 
 /* ---------- Halaman: #home, #meet, #lab ---------- */
 function route() {
+  document.body.classList.remove('lab-wait');
   const hash = location.hash.slice(1);
   const name = ['meet', 'lab'].includes(hash) ? hash : 'home';
   $$('.page').forEach(p => p.classList.toggle('on', p.id === 'page-' + name));
@@ -72,10 +76,11 @@ function spin() {
 if (hasGsap) gsap.ticker.add(spin); else spin();
 
 /* ---------- Animasi saat di-scroll ---------- */
+const workReveals = [];
 if (hasGsap) {
   const up = (targets, trigger) => gsap.from(targets, { y: 50, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger, start: 'top 85%' } });
   $$('.reveal').forEach(el => up(el.children, el));
-  $$('.group').forEach(g => gsap.from($$('.work', g), { y: 60, scale: .85, opacity: 0, duration: .7, stagger: .1, ease: 'back.out(1.6)', scrollTrigger: { trigger: g, start: 'top 85%' } }));
+  $$('.group').forEach(g => workReveals.push(gsap.from($$('.work', g), { y: 60, scale: .85, opacity: 0, duration: .7, stagger: .1, ease: 'back.out(1.6)', scrollTrigger: { trigger: g, start: 'top 85%' } })));
   $$('.block').forEach(b => up(b.children, b));
   $$('.tools').forEach(t => gsap.from($$('figure', t), { scale: 0, rotate: -20, duration: .6, stagger: .1, ease: 'back.out(2)', scrollTrigger: { trigger: t, start: 'top 90%' } }));
 }
@@ -104,20 +109,56 @@ function openPop(d) {
   d.showModal();
   if (hasGsap) gsap.fromTo(d, { scale: .6, y: 60, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: .5, ease: 'back.out(1.7)' });
 }
+/* ---------- Folder diklik: kartu berhamburan, lalu tersusun jadi grid ---------- */
+let bursting = false;
 $('.folder').onclick = () => {
-  const items = $$('.work').map(work => {
-    const item = document.createElement('a'), art = $('.thumb > *', work).cloneNode(true), link = work.getAttribute('href');
-    art.removeAttribute('style');
-    art.classList.remove('contain', 'left');
-    if (link !== '#') { item.href = link; item.target = '_blank'; item.rel = 'noopener'; }
-    else item.onclick = () => { logos.close(); work.click(); };
-    item.append(art, $('h3', work).textContent);
-    return item;
+  if (bursting) return;
+  autoBurst?.kill();
+  $('#filters [data-f="all"]').click();
+  const target = $('.group');
+  if (burstDone || !hasGsap || matchMedia('(prefers-reduced-motion: reduce)').matches) { target.scrollIntoView({ behavior: 'smooth' }); return; }
+  bursting = burstDone = true;
+  workReveals.splice(0).forEach(t => { t.scrollTrigger?.kill(); t.progress(1).kill(); });
+  const works = $$('#page-lab .work');
+  gsap.killTweensOf(works);
+  gsap.set(works, { clearProps: 'transform,opacity' });
+
+  const from = $('.folder').getBoundingClientRect();
+  const stage = document.createElement('div'), veil = document.createElement('div');
+  stage.className = 'burst'; veil.className = 'burst-veil';
+  stage.setAttribute('aria-hidden', 'true');
+  stage.append(veil);
+  const w = works[0].offsetWidth, W = document.documentElement.clientWidth, H = innerHeight;
+  const cards = works.map(work => {
+    const c = work.cloneNode(true);
+    c.style.width = w + 'px';
+    stage.append(c);
+    return c;
   });
-  $('.logo-grid').replaceChildren(...items);
-  openPop(logos);
-  logos.scrollTop = 0;
-  if (hasGsap) gsap.fromTo(items, { scale: 0, rotate: -10 }, { scale: 1, rotate: 0, duration: .5, delay: .1, stagger: .05, ease: 'back.out(1.8)' });
+  document.body.append(stage);
+  const h = cards[0].offsetHeight;
+  // posisi tumpukan acak di tengah layar (pola tetap supaya selalu rapi)
+  const spots = [[-.9,-.55,-7],[0,-.7,4],[.9,-.5,9],[-.45,0,3],[.45,.1,-5],[1,.3,11],[-1,.4,-10],[-.3,.7,6],[.4,.75,-8],[0,.2,2],[.8,.8,7]];
+  const sx = Math.max(0, Math.min(W * .32, 330) - w * .1), sy = H * .24;
+
+  gsap.set(cards, { x: from.left + from.width / 2 - w / 2, y: from.top + from.height / 2 - h / 2, scale: .25, opacity: 0 });
+  const tl = gsap.timeline({ onComplete: () => { document.body.classList.remove('lab-wait'); stage.remove(); gsap.set(works, { clearProps: 'all' }); bursting = false; } });
+  tl.fromTo(veil, { opacity: 0 }, { opacity: 1, duration: .45 }, .4)
+    .to(cards, {
+      x: i => W / 2 - w / 2 + spots[i % spots.length][0] * sx,
+      y: i => H / 2 - h / 2 + spots[i % spots.length][1] * sy,
+      rotation: i => spots[i % spots.length][2],
+      scale: Math.min(1, W * .5 / w + .1), opacity: 1, duration: .8, stagger: .04, ease: 'back.out(1.4)'
+    }, 0)
+    .add(() => {
+      // di balik layar, geser halaman ke grid lalu terbangkan tiap kartu ke tempatnya
+      gsap.set(works, { opacity: 0 });
+      scrollTo({ top: target.getBoundingClientRect().top + scrollY - 110, behavior: 'instant' });
+      const to = works.map(x => x.getBoundingClientRect());
+      gsap.to(cards, { x: i => to[i].left, y: i => to[i].top, rotation: 0, scale: 1, duration: .9, stagger: .03, ease: 'power3.inOut' });
+      gsap.to(veil, { opacity: 0, duration: .6, delay: .4 });
+    }, '+=.7')
+    .to({}, { duration: 1.25 });
 };
 
 /* ---------- Pop-up kontak (ikon medsos langsung membuka link) ---------- */
@@ -212,3 +253,29 @@ try { if (localStorage.getItem('lang') === 'id') setLang('id'); } catch (e) {}
   ['pointerleave', 'pointerup', 'pointercancel'].forEach(ev => card.addEventListener(ev, () => { rx(0); ry(0); }));
   gsap.to(tilt, { y: -10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }); // melayang pelan
 })();
+
+/* ---------- Kenalan: kata menyala saat di-scroll ---------- */
+const big = $('.kenalan .big');
+function splitWords() {
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType !== 3) return walk(n);
+    const f = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t => {
+      if (!t.trim()) return f.append(t);
+      const s = document.createElement('span');
+      s.className = 'w'; s.textContent = t; f.append(s);
+    });
+    n.replaceWith(f);
+  });
+  walk(big); lightWords();
+}
+function lightWords() {
+  const box = $('.kenalan');
+  const p = -(box.getBoundingClientRect().top + $('.potret').offsetHeight) / (innerHeight * .9);
+  const words = $$('.w', big);
+  words.forEach((w, i) => w.classList.toggle('on', i < words.length * (p + .12)));
+}
+addEventListener('scroll', lightWords, { passive: true });
+addEventListener('hashchange', () => requestAnimationFrame(lightWords));
+$('#lang').addEventListener('click', splitWords);
+splitWords();
