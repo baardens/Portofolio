@@ -37,8 +37,8 @@ function pageIn(name) {
     // logo keluar dari folder, tampil sebentar, lalu masuk lagi
     gsap.killTweensOf('.sheet');
     gsap.timeline({ delay: .3 })
-      .fromTo('.sheet', { y: 105 }, { y: 0, duration: .7, stagger: .1, ease: 'back.out(2)' })
-      .to('.sheet', { y: 105, duration: .6, stagger: .08, ease: 'back.in(1.4)' }, '+=1.6');
+      .fromTo('.sheet', { y: 140 }, { y: 0, duration: .7, stagger: .1, ease: 'back.out(2)' })
+      .to('.sheet', { y: 140, duration: .6, stagger: .08, ease: 'back.in(1.4)' }, '+=1.6');
   }
 }
 
@@ -99,7 +99,7 @@ $$('#filters button').forEach(b => b.onclick = () => {
   }
 });
 /* ---------- Folder -> pop-up semua logo web ---------- */
-const logos = $('#logos'), collab = $('#collab');
+const logos = $('#logos');
 function openPop(d) {
   d.showModal();
   if (hasGsap) gsap.fromTo(d, { scale: .6, y: 60, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: .5, ease: 'back.out(1.7)' });
@@ -120,16 +120,9 @@ $('.folder').onclick = () => {
   if (hasGsap) gsap.fromTo(items, { scale: 0, rotate: -10 }, { scale: 1, rotate: 0, duration: .5, delay: .1, stagger: .05, ease: 'back.out(1.8)' });
 };
 
-/* ---------- Ikon kontak -> pop-up kolaborasi ---------- */
-$$('a.social').forEach(a => a.onclick = e => {
-  e.preventDefault();
-  $('img', collab).src = $('img', a).getAttribute('src');
-  $('p', collab).textContent = a.dataset.name + ' · ' + a.dataset.user;
-  $('.btn', collab).href = a.href;
-  openPop(collab);
-});
+/* ---------- Pop-up kontak (ikon medsos langsung membuka link) ---------- */
 const openContact = () => {
-  openPop($('#about-me'));
+  openPop($('#about-me')); $('#about-me').focus(); // jangan sorot ikon Email
   if (hasGsap) gsap.fromTo('#about-me .contacts li', { scale: 0 }, { scale: 1, duration: .5, delay: .2, stagger: .08, ease: 'back.out(2)' });
 };
 $('#open-contact').onclick = openContact;
@@ -139,11 +132,10 @@ $$('.skills button').forEach(b => b.onclick = () => {
   $('#service p').textContent = $('.desc', b).textContent;
   openPop($('#service'));
 });
-$$('#logos, #collab, #about-me, #service').forEach(d => {
+$$('#logos, #about-me, #service').forEach(d => {
   $('.pill', d).onclick = () => d.close();
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
 });
-$('#collab .btn').addEventListener('click', () => collab.close());
 
 /* ---------- Pop-up setiap logo / karya ---------- */
 const modal = $('#modal');
